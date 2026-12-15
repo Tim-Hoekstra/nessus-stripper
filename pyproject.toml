@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nessus-stripper"
+version = "0.1.0"
+description = "Merge Nessus .nessus exports and strip hosts that reported almost nothing"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.8"
+authors = [{ name = "Tim Hoekstra" }]
+keywords = ["nessus", "security", "scanner", "pentest", "xml"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Tim-Hoekstra/nessus-stripper"
+Repository = "https://github.com/Tim-Hoekstra/nessus-stripper"
+Issues = "https://github.com/Tim-Hoekstra/nessus-stripper/issues"
+
+[project.scripts]
+nessus-stripper = "nessus_stripper:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
