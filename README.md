@@ -17,6 +17,9 @@ Merge Nessus `.nessus` exports into one file and strip out "dead" hosts — host
 [pipx](https://pipx.pypa.io/) installs the CLI in an isolated environment and puts `nessus-stripper` on your `PATH`.
 
 ```sh
+# from PyPI (once published)
+pipx install nessus-stripper
+
 # straight from GitHub
 pipx install git+https://github.com/Tim-Hoekstra/nessus-stripper.git
 
@@ -93,6 +96,20 @@ Hosts holding a real finding are never pruned unless you pass `--prune-with-find
 - Hosts are matched by their `ReportHost` `name`. Missing host properties are filled in from later scans; on conflicts the scan with the newer timestamp wins.
 - Findings are keyed on `pluginID`, `port`, and `protocol`. Multiple items sharing a key are treated as one unit, so a fresher scan replaces the whole group and duplicate items from legitimate scan behaviour survive intact.
 - Records without a scan timestamp are treated as oldest.
+
+## Releasing
+
+1. Bump `version` in `pyproject.toml` (and `__version__` in `src/nessus_stripper/__init__.py`).
+2. Commit, then tag and push:
+
+   ```sh
+   git tag v0.1.0
+   git push origin v0.1.0
+   ```
+
+3. The `Release` workflow checks the tag matches the package version, builds the sdist/wheel, publishes to PyPI, and creates a GitHub Release with the artifacts attached.
+
+Publishing uses PyPI Trusted Publishing (GitHub Actions OIDC) — no API tokens are stored in the repo. It relies on a PyPI *publisher* pointing at `release.yml` in the `pypi` environment, and a matching `pypi` environment in the repository settings.
 
 ## Development
 
