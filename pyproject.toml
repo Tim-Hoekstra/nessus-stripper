@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nessus-stripper"
-version = "0.1.0"
+version = "0.1.1"
 description = "Merge Nessus .nessus exports and strip hosts that reported almost nothing"
 readme = "README.md"
 license = { file = "LICENSE" }
