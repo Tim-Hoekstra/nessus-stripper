@@ -1,6 +1,6 @@
 # nessus-stripper
 
-Merge Nessus `.nessus` exports into one file and strip out "dead" hosts — hosts that answered discovery and little else.
+Strips dead hosts from Nessus `.nessus` exports if multiple `.nessus` files are detected they are merged.
 
 ## Features
 
